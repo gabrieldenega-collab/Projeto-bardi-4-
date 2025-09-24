@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorHub - Plataforma de Mentorias</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header com logo/título -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">MentorHub</h1>
+            <p class="tagline">Conectando você aos melhores mentores</p>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+        <div class="container">
+            <!-- Seção de Filtros -->
+            <section class="filters-section" aria-labelledby="filters-heading">
+                <h2 id="filters-heading">Encontre seu Mentor</h2>
+                <div class="filters" role="search" aria-label="Filtros de busca de mentores">
+                    <div class="filter-group">
+                        <label for="area-filter">Filtrar por área:</label>
+                        <select 
+                            id="area-filter" 
+                            class="area-select"
+                            aria-describedby="area-filter-help"
+                            aria-label="Selecionar área de especialidade para filtrar mentores"
+                        >
+                            <option value="">Todas as áreas</option>
+                            <!-- Opções serão geradas dinamicamente pelo JavaScript -->
+                        </select>
+                        <span id="area-filter-help" class="sr-only">Use este filtro para encontrar mentores de uma área específica</span>
+                    </div>
+                    <div class="filter-group">
+                        <label for="search-input">Buscar por nome ou habilidade:</label>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Digite o nome do mentor ou habilidade..."
+                            aria-describedby="search-input-help"
+                            aria-label="Campo de busca por nome do mentor ou habilidade específica"
+                            autocomplete="off"
+                        >
+                        <span id="search-input-help" class="sr-only">Digite para filtrar mentores por nome ou habilidades em tempo real</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Meus Pedidos -->
+            <section 
+                id="my-requests-section" 
+                class="my-requests-section" 
+                style="display: none;"
+                aria-labelledby="requests-heading"
+                role="region"
+            >
+                <h2 id="requests-heading">Meus Pedidos de Agendamento</h2>
+                <div 
+                    id="requests-list" 
+                    class="requests-list"
+                    role="list"
+                    aria-label="Lista dos seus pedidos de agendamento"
+                >
+                    <!-- Lista de agendamentos será inserida aqui -->
+                </div>
+            </section>
+
+            <!-- Seção de Lista de Mentores -->
+            <section 
+                class="mentors-section" 
+                aria-labelledby="results-title"
+                role="region"
+            >
+                <h2 id="results-title">Nossos Mentores</h2>
+                <div 
+                    id="mentors-grid" 
+                    class="mentors-grid"
+                    role="list"
+                    aria-label="Lista de mentores disponíveis"
+                    aria-live="polite"
+                    aria-relevant="additions removals"
+                >
+                    <!-- Cards dos mentores serão inseridos aqui pelo JavaScript -->
+                </div>
+                <div 
+                    id="no-results" 
+                    class="no-results" 
+                    style="display: none;"
+                    role="status"
+                    aria-live="polite"
+                >
+                    <p>Nenhum mentor encontrado com os filtros aplicados.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 MentorHub. Conectando talentos e experiências.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para detalhes do mentor -->
+    <div 
+        id="mentor-modal" 
+        class="modal" 
+        style="display: none;"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-description"
+    >
+        <div class="modal-content">
+            <button 
+                class="close-button"
+                aria-label="Fechar modal de detalhes do mentor"
+                type="button"
+            >&times;</button>
+            <div id="modal-body" role="document">
+                <!-- Conteúdo do modal será inserido aqui pelo JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de formulário de agendamento -->
+    <div 
+        id="booking-modal" 
+        class="modal" 
+        style="display: none;"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="booking-mentor-name"
+        aria-describedby="booking-form-description"
+    >
+        <div class="modal-content">
+            <button 
+                class="close-booking-button"
+                aria-label="Fechar formulário de agendamento"
+                type="button"
+            >&times;</button>
+            <div class="booking-form-container">
+                <h2 id="booking-mentor-name">Agendar Mentoria</h2>
+                <p id="booking-form-description" class="sr-only">Formulário para solicitar agendamento de mentoria. Todos os campos marcados com asterisco são obrigatórios.</p>
+                <form 
+                    id="booking-form" 
+                    class="booking-form"
+                    novalidate
+                    aria-describedby="booking-form-description"
+                >
+                    <div class="form-group">
+                        <label for="student-name">Nome do Estudante *</label>
+                        <input 
+                            type="text" 
+                            id="student-name" 
+                            name="studentName" 
+                            required 
+                            aria-describedby="student-name-error"
+                            aria-invalid="false"
+                            autocomplete="name"
+                        >
+                        <div id="student-name-error" class="error-message" aria-live="polite" role="alert"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="student-email">E-mail *</label>
+                        <input 
+                            type="email" 
+                            id="student-email" 
+                            name="studentEmail" 
+                            required 
+                            aria-describedby="student-email-error"
+                            aria-invalid="false"
+                            autocomplete="email"
+                        >
+                        <div id="student-email-error" class="error-message" aria-live="polite" role="alert"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-date">Data *</label>
+                            <input 
+                                type="date" 
+                                id="booking-date" 
+                                name="date" 
+                                required 
+                                aria-describedby="booking-date-error"
+                                aria-invalid="false"
+                            >
+                            <div id="booking-date-error" class="error-message" aria-live="polite" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="booking-time">Hora *</label>
+                            <input 
+                                type="time" 
+                                id="booking-time" 
+                                name="time" 
+                                required 
+                                aria-describedby="booking-time-error"
+                                aria-invalid="false"
+                            >
+                            <div id="booking-time-error" class="error-message" aria-live="polite" role="alert"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="booking-reason">Motivo da Mentoria *</label>
+                        <textarea 
+                            id="booking-reason" 
+                            name="reason" 
+                            rows="4" 
+                            required 
+                            placeholder="Descreva brevemente o que você gostaria de discutir na mentoria..."
+                            aria-describedby="booking-reason-error"
+                            aria-invalid="false"
+                        ></textarea>
+                        <div id="booking-reason-error" class="error-message" aria-live="polite" role="alert"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-booking">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Enviar Pedido</button>
+                    </div>
+                </form>
+                
+                <div 
+                    id="booking-success" 
+                    class="success-message" 
+                    style="display: none;"
+                    role="status"
+                    aria-live="polite"
+                    aria-labelledby="success-title"
+                >
+                    <h3 id="success-title">✓ Pedido de agendamento enviado (simulado)!</h3>
+                    <p>Seu pedido foi registrado com sucesso. O mentor entrará em contato em breve.</p>
+                    <button 
+                        type="button" 
+                        class="btn btn-primary" 
+                        id="view-requests"
+                        aria-describedby="view-requests-help"
+                    >Ver Meus Pedidos</button>
+                    <span id="view-requests-help" class="sr-only">Navegar para a seção que exibe todos os seus pedidos de agendamento</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MentorHub</h3>
+                    <p>Conectando você aos melhores mentores</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#" aria-label="Sobre nós">Sobre</a></li>
+                        <li><a href="#" aria-label="Contato">Contato</a></li>
+                        <li><a href="#" aria-label="Ajuda">Ajuda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#" aria-label="Central de ajuda">Central de Ajuda</a></li>
+                        <li><a href="#" aria-label="Políticas de privacidade">Privacidade</a></li>
+                        <li><a href="#" aria-label="Termos de uso">Termos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 MentorHub. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
